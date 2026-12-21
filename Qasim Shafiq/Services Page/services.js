@@ -60,3 +60,21 @@
   bs.forEach(function (b, k) { b.addEventListener("click", function () { show(k); }); });
   show(0);
 })();
+(function () {
+  var tabs = document.querySelector(".tabs");
+  var panel = document.querySelector(".panel");
+  var video = document.getElementById("pv");
+  var buttons = document.querySelectorAll(".list button");
+  var phone = window.matchMedia("(max-width: 800px)");
+
+  function place() {
+    var active = document.querySelector('.list button[aria-selected="true"]');
+    if (phone.matches) active.after(panel);
+    else tabs.append(panel);
+    video.play().catch(function () {});
+  }
+
+  buttons.forEach(function (b) { b.addEventListener("click", place); });
+  phone.addEventListener("change", place);
+  place();
+})();
