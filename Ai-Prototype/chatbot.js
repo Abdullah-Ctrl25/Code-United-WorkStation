@@ -373,7 +373,7 @@
   var wrap = document.createElement("div");
   wrap.innerHTML =
     '<button id="ih-open" type="button" aria-expanded="false" aria-controls="ih-box">' +
-    '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-5.4A8 8 0 1 1 21 12z"/></svg>Chat with us</button>' +
+    '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-5.4A8 8 0 1 1 21 12z"/></svg>Chat with AI</button>' +
     '<div id="ih-box" role="dialog" aria-label="' + CONFIG.brand + ' assistant" hidden>' +
     '<div id="ih-head"><div><strong>' + CONFIG.brand + ' assistant</strong><span>Ask about services, products, delivery and more</span></div>' +
     '<button id="ih-close" type="button" aria-label="Close chat">\u00d7</button></div>' +
