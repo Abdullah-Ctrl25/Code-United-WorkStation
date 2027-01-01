@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign Up - Interio Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#E8DCCB;--card:#F4ECDF;--text:#3E2C22;--text-2:#8A7059;--border:#D3C2AB;--cta:#7A5239;--cta-hover:#3E2C22;--accent:#D1A574;--dark:#3E2C22;--on-dark:#F4ECDF;--ok:#7A5239;--err:#B3261E;}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'DM Sans',Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;min-height:100vh;display:grid;place-items:center;padding:32px 16px}
+h1,h2{font-family:'Fraunces',serif;font-weight:600}
+a{color:var(--cta)}
+input,select,textarea,button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.field{margin-bottom:16px}
+label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+.status{margin-top:14px;font-size:14px;min-height:1.3em}
+.status.ok{color:var(--ok)}
+.status.err{color:var(--err)}
+
+.card{width:100%;max-width:440px;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:40px 36px;box-shadow:0 8px 28px rgba(62,44,34,.14)}
+.card h1{font-size:30px;color:var(--text)}
+.sub{color:var(--text-2);margin:6px 0 26px;font-size:15px}
+input[type=text],input[type=email],input[type=password]{width:100%;padding:12px 14px;background:#fff8;border:1px solid var(--border);border-radius:8px}
+input:focus{border-color:var(--cta)}
+.check{display:flex;gap:8px;align-items:flex-start;font-weight:400;margin:4px 0 20px}
+.check input{margin-top:5px;accent-color:var(--cta)}
+button{width:100%;padding:13px;background:var(--cta);color:var(--card);border:0;border-radius:8px;font-weight:600;cursor:pointer;transition:.3s}
+button:hover{background:var(--cta-hover)}
+.alt{text-align:center;margin-top:18px;font-size:14px;color:var(--text-2)}
+
+</style>
+</head>
+<body>
+<main class="card">
+<h1>Create your account</h1>
+<p class="sub">Save your favourite designs and get quotes faster.</p>
+<form>
+<div class="field"><label for="n">Full name</label><input id="n" name="name" type="text" autocomplete="name"  required></div>
+<div class="field"><label for="e">Email address</label><input id="e" name="e" type="email" autocomplete="email"  required></div>
+<div class="field"><label for="p">Password</label><input id="p" name="password" type="password" autocomplete="new-password" minlength="8" required></div>
+<div class="field"><label for="c">Confirm password</label><input id="c" name="confirm" type="password" autocomplete="new-password"  required></div>
+<label class="check"><input type="checkbox" required> I agree to the Terms and Privacy Policy</label>
+<button type="submit">Create account</button>
+<p class="status" role="status" aria-live="polite"></p>
+</form>
+<p class="alt">Already have an account? <a href="#">Log in</a></p>
+</main>
+<script>
+document.querySelector('form').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var f = e.target, s = f.querySelector('.status');
+  var pw = f.querySelector('[name=password]'), cf = f.querySelector('[name=confirm]');
+  if (pw && cf && pw.value !== cf.value) {
+    s.textContent = 'Passwords do not match.';
+    s.className = 'status err';
+    cf.focus();
+    return;
+  }
+  s.textContent = 'Account created. Welcome to Interio Hub!';
+  s.className = 'status ok';
+  f.reset();
+});
+</script>
+</body>
+</html>

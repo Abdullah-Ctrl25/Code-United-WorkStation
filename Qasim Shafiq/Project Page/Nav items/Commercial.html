@@ -4,300 +4,67 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Our Projects | Xpert Interior</title>
-     <link rel="stylesheet" href="../style.css">
-     Google Fonts for elegant typography -->
+        <link rel="stylesheet" href="../theme.css">
+  <link rel="stylesheet" href="../layout.css">
+     
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Playfair+Display:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
-    <!-- <style type="text/css">
-        /* --- Global Styles --- */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    font-family: 'Montserrat', sans-serif;
-    background-color: #f9f9f9;
-    color: #333;
-}
-
-/* --- Navigation --- */
-.navbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 20px 50px;
-    background-color: #fff;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-    position: sticky;
-    top: 0;
-    z-index: 100;
-}
-
-.logo {
-    font-family: 'Playfair Display', serif;
-    font-size: 24px;
-    font-weight: 600;
-    letter-spacing: 2px;
-}
-
-.nav-links {
-    list-style: none;
-    display: flex;
-    gap: 30px;
-}
-
-.nav-links a {
-    text-decoration: none;
-    color: #333;
-    font-size: 14px;
-    font-weight: 400;
-    text-transform: uppercase;
-    transition: color 0.3s;
-}
-
-.nav-links a:hover, .nav-links a.active {
-    color: #a67c52; /* Wooden/Gold accent color */
-}
-
-/* --- Hero Section --- */
-.hero-section {
-    height: 40vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    background-color: #1a1a1a;
-    color: #fff;
-    padding: 20px;
-}
-
-.hero-content h1 {
-    font-family: 'Playfair Display', serif;
-    font-size: 48px;
-    margin-bottom: 10px;
-    font-weight: 400;
-    letter-spacing: 2px;
-}
-
-.hero-content p {
-    font-size: 16px;
-    color: #ccc;
-    font-weight: 300;
-}
-
-/* --- Filter Section --- */
-.filter-section {
-    display: flex;
-    justify-content: center;
-    gap: 15px;
-    padding: 40px 20px;
-    flex-wrap: wrap;
-    text-decoration: none;
-}
-
-.filter-btn a{
-    text-decoration: none;
-    color: #000;
-}
-
-.filter-btn {
-    background: transparent;
-    border: none;
-    font-family: 'Montserrat', sans-serif;
-    font-size: 14px;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    cursor: pointer;
-    color: #888;
-    padding: 5px 10px;
-    transition: all 0.3s ease;
-    position: relative;
-    text-decoration: none;
-}
-
-.filter-btn:hover, .filter-btn.active {
-    color: #1a1a1a;
-    font-weight: 600;
-    text-decoration: none;
-}
-
-.filter-btn.commercial::after {
-    content: '';
-    position: absolute;
-    bottom: -5px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 70px;
-    height: 2px;
-    background-color: #a67c52;
-    text-decoration: none;
-}
-
-/* --- Gallery Section (Masonry Grid) --- */
-.gallery-section {
-    padding: 0 50px 80px 50px;
-    max-width: 1400px;
-    margin: 0 auto;
-}
-
-.gallery-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
-    grid-auto-rows: 250px; /* Base row height */
-    gap: 20px;
-}
-
-/* Make some items taller for that Masonry look */
-.gallery-item:nth-child(1), .gallery-item:nth-child(4) {
-    grid-row: span 2;
-}
-
-.gallery-item {
-    position: relative;
-    overflow: hidden;
-    cursor: pointer;
-    background-color: #000;
-}
-
-.gallery-item img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.6s ease;
-}
-
-/* Hover Effect */
-.gallery-item:hover img {
-    transform: scale(1.08); /* Zoom in effect */
-}
-
-.gallery-item .overlay {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0, 0, 0, 0.5); /* Dark overlay */
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    opacity: 0;
-    transition: opacity 0.4s ease;
-    color: #fff;
-    text-align: center;
-    padding: 20px;
-}
-
-.gallery-item:hover .overlay {
-    opacity: 1; /* Show overlay on hover */
-}
-
-.overlay h3 {
-    font-family: 'Playfair Display', serif;
-    font-size: 24px;
-    margin-bottom: 5px;
-    transform: translateY(20px);
-    transition: transform 0.4s ease;
-}
-
-.overlay span {
-    font-size: 14px;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    color: #a67c52;
-    transform: translateY(20px);
-    transition: transform 0.4s ease;
-}
-
-.gallery-item:hover .overlay h3, 
-.gallery-item:hover .overlay span {
-    transform: translateY(0); /* Text slides up on hover */
-}
-
-/* --- Call to Action --- */
-.cta-section {
-    background-color: #1a1a1a;
-    color: #fff;
-    text-align: center;
-    padding: 80px 20px;
-}
-
-.cta-section h2 {
-    font-family: 'Playfair Display', serif;
-    font-size: 36px;
-    font-weight: 400;
-    margin-bottom: 15px;
-}
-
-.cta-section p {
-    color: #aaa;
-    margin-bottom: 30px;
-    font-weight: 300;
-}
-
-.cta-btn {
-    display: inline-block;
-    padding: 12px 30px;
-    background-color: transparent;
-    color: #fff;
-    border: 1px solid #fff;
-    text-decoration: none;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    font-size: 12px;
-    transition: all 0.3s ease;
-}
-
-.cta-btn:hover {
-    background-color: #fff;
-    color: #1a1a1a;
-}
-
-/* --- Responsive Design --- */
-@media (max-width: 768px) {
-    .navbar {
-        flex-direction: column;
-        padding: 15px;
-    }
-    .nav-links {
-        margin-top: 15px;
-        gap: 15px;
-    }
-    .hero-content h1 {
-        font-size: 32px;
-    }
-    .gallery-section {
-        padding: 0 20px 50px 20px;
-    }
-    .gallery-grid {
-        grid-template-columns: 1fr; /* Single column on mobile */
-        grid-auto-rows: 300px;
-    }
-    .gallery-item:nth-child(1), .gallery-item:nth-child(4) {
-        grid-row: span 1; /* Reset span on mobile */
-    }
-}
-
-    </style> -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Playfair+Display:ital,wght@0,600;1,400&display=swap"
+        rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Fraunces:wght@300..700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 </head>
 <body>
+    <!-- ===== NAVBAR ===== -->
+ <header class="site-header">
+    <div class="inner">
 
-    <!-- Navigation (Optional - just for design context) -->
-    <nav class="navbar">
-        <div class="logo">Xpert Interior</div>
-        <ul class="nav-links">
-            <li><a href="#">Home</a></li>
-            <li><a href="#">Services</a></li>
-            <li><a href="#" class="active">Projects</a></li>
-            <li><a href="#">Contact</a></li>
+      <a class="logo" href="#"> Interio Hub</a>
+
+      <nav aria-label="Main">
+        <ul id="nav">
+          <li><a href="#" data-t="Projects">Projects</a></li>
+          <li><a href="#" data-t="Services">Services</a></li>
+          <li><a href="#" data-t="Studio">Studio</a></li>
+          <li><a href="#" data-t="Journal">Journal</a></li>
+          <li><a href="#" data-t="Contact">Contact</a></li>
         </ul>
-    </nav>
+      </nav>
+
+      <div class="header-actions">
+
+        <form class="search-bar" onsubmit="return false;">
+          <input type="text" placeholder="Search designs, rooms, styles..." aria-label="Search">
+          <button type="submit" aria-label="Search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </button>
+        </form>
+
+        <div id="signin-logo">
+          <a href="#" aria-label="Sign in"><i class="fa-regular fa-user"></i></a>
+        </div>
+
+        <div id="cart">
+          <a href="#" aria-label="Cart"><i class="fa-solid fa-cart-shopping"></i></a>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  
 
     <!-- Hero Section -->
     <header class="hero-section">
         <div class="hero-content">
+            <video class="hero-video" autoplay muted loop playsinline
+                poster="furniture images/commercial and display/WhatsApp Image 2026-11-06 at 11.07.08 PM (2).jpeg">
+                <source src="../videos/commerical.mp4" type="video/mp4">
+            </video>
+            </div>
+            <div class="hero-shade"></div>
+            <div class="hero-text">
             <h1>Commercial</h1>
             <p>Explore our finest interior design, furnishing, and renovation projects.</p>
         </div>
@@ -315,70 +82,567 @@ body {
     <!-- Masonry Gallery Grid -->
     <section class="gallery-section">
         <div class="gallery-grid">
-            
+
             <!-- Project 1 -->
             <div class="gallery-item residential" data-category="residential">
-                <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?q=80&w=800&auto=format&fit=crop" alt="Modern Living Room">
+                <a href="#p1">
+                <img src="images/commercial (1).jpg"
+                    alt="Modern Living Room"> 
                 <div class="overlay">
-                    <h3>Luxury Villa</h3>
-                    <span>Living Room & Furnishing</span>
+                    <h3>Commerical 1</h3>
+                    <span>Coffee Store</span>
+                    
+
                 </div>
+                </a>
             </div>
 
-            <!-- Project 2 
+            <!-- Project 2 -->
             <div class="gallery-item kitchen" data-category="kitchen">
-                <img src="https://images.unsplash.com/photo-1556912173-3bb406ef7e77?q=80&w=800&auto=format&fit=crop" alt="Modern Kitchen">
+                <a href="#p2">
+                <img src="images/commercial (2).jpg"
+                    alt="Modern Kitchen">
                 <div class="overlay">
-                    <h3>Minimalist Kitchen</h3>
-                    <span>Custom Cabinets & Decor</span>
+                    <h3>Commerical 2</h3>
+                    <span>Store</span>
                 </div>
+                </a>
             </div>
 
-             Project 3 
+            <!-- Project 3 -->
             <div class="gallery-item commercial" data-category="commercial">
-                <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=800&auto=format&fit=crop" alt="Office Space">
-                <div class="overlay">
-                    <h3>Corporate Office</h3>
-                    <span>Complete Fit-out</span>
-                </div>
+                <a href="#p3">
+
+                    <img src="images/commercial (3).jpg"
+                    alt="Office Space">
+                    <div class="overlay">
+                        <h3>Commerical 3</h3>
+                        <span>Cafe</span>
+                    </div>
+                </a>
             </div>
 
-             Project 4 (Tall Image) 
+            <!-- Project 4 (Tall Image) -->
             <div class="gallery-item bedroom" data-category="bedroom">
-                <img src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?q=80&w=800&auto=format&fit=crop" alt="Master Bedroom">
-                <div class="overlay">
-                    <h3>Elegant Bedroom</h3>
-                    <span>Custom Wardrobes & Curtains</span>
-                </div>
+                <a href="#p4">
+
+                    <img src="images/commercial (4).jpg"
+                    alt="Master Bedroom">
+                    <div class="overlay">
+                        <h3>Commerical 4</h3>
+                        <span>RJ Mall</span>
+                    </div>
+                </a>
             </div>
 
             <!-- Project 5 -->
             <div class="gallery-item residential" data-category="residential">
-                <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?q=80&w=800&auto=format&fit=crop" alt="Dining Area">
+                <a href="#p5"> 
+
+                <img src="images/commercial (5).jpg"
+                alt="Dining Area">
                 <div class="overlay">
-                    <h3>Modern Dining</h3>
-                    <span>False Ceiling & Lighting</span>
+                    <h3>Commerical 5</h3>
+                    <span>clothing Store </span>
                 </div>
+            </a>
             </div>
 
             <!-- Project 6 -->
             <div class="gallery-item commercial" data-category="commercial">
-                <img src="https://images.unsplash.com/photo-1497215728101-856f4ea42174?q=80&w=800&auto=format&fit=crop" alt="Cafe Interior">
+                <a href="#p6">
+
+                <img src="images/commercial (6).jpg"
+                alt="Cafe Interior">
                 <div class="overlay">
-                    <h3>Boutique Cafe</h3>
-                    <span>Renovation & Decor</span>
+                    <h3>Commerical 6</h3>
+                    <span>Shoes Store Office</span>
                 </div>
+            </a>
             </div>
 
         </div>
     </section>
 
-    <!-- Call to Action (Footer) -->
-    <section class="cta-section">
-        <h2>Have a Project in Mind?</h2>
-        <p>Let's transform your space together.</p>
-        <a href="#" class="cta-btn">Book a Free Consultation</a>
-    </section>
 
+     <!-- Side Panels -->
+
+    <div class="modal" id="p1" role="dialog" aria-modal="true" aria-label="Luxury Villa">
+        <a class="shade" href="#gallery" aria-label="Close"></a>
+        <div class="mbox">
+            <a class="mx" href="#gallery" aria-label="Close">&times;</a>
+            <article class="dh">
+                <div class="frame">
+                    <div class="img p1" role="img" aria-label="Luxury Villa main view"></div>
+                </div>
+                <span class="badge">Home</span>
+                <h2 class="mt">Luxury Villa</h2>
+                <p class="sub">Living room &amp; furnishing &middot; Contemporary warm style</p>
+                <div class="meta">
+                    <div><small>Duration</small><b>14 weeks</b></div>
+                    <div><small>Area / size</small><b>3,200 sq ft</b></div>
+                    <div><small>Location</small><b>Sunrise Heights, Block 5</b></div>
+                    <div><small>Completed</small><b>2026</b></div>
+                    <div><small>Client</small><b>Mr. & Mrs. Rahman</b></div>
+                    <div><small>Budget</small><b>$48,000</b></div>
+                </div>
+                <div class="two">
+                    <section>
+                        <h2>Overview</h2>
+                        <p>A full living room and lounge redesign for a family villa. We opened the layout, brought in
+                            warm leather and natural wood, and added a gallery wall to give the room a personal focal
+                            point. Furniture was chosen to stay comfortable for daily family use while still feeling
+                            premium.</p>
+                        <h2 style="margin-top:26px">Highlights</h2>
+                        <ul class="hl">
+                            <li>Open-plan layout with improved natural light</li>
+                            <li>Custom TV unit and wall panelling</li>
+                            <li>Layered warm lighting scheme</li>
+                            <li>Neutral palette with leather and brass accents</li>
+                        </ul>
+                    </section>
+                    <section>
+                        <h2>Products used</h2>
+                        <ul class="prods">
+                            <li><b>Tan leather sectional sofa</b><span>Full-grain leather, kiln-dried hardwood
+                                    frame</span></li>
+                            <li><b>Steel-frame accent armchairs (2)</b><span>Powder-coated black steel, boucle
+                                    seat</span></li>
+                            <li><b>Travertine coffee table</b><span>Honed natural stone, 110 cm round</span></li>
+                            <li><b>Wool area rug</b><span>Hand-tufted, 240 x 300 cm</span></li>
+                            <li><b>Brass floor lamp</b><span>Dimmable warm LED, 160 cm</span></li>
+                            <li><b>Gallery wall frames (12)</b><span>Black oak frames, matte glass</span></li>
+                        </ul>
+                    </section>
+                </div>
+                <section class="sec">
+                    <h2>Project images</h2>
+                    <div class="gal">
+                        <div class="frame">
+                            <div class="img p2" role="img" aria-label="Luxury Villa image 1"></div>
+                        </div>
+                        <div class="frame">
+                            <div class="img p5" role="img" aria-label="Luxury Villa image 2"></div>
+                        </div>
+                        <div class="frame">
+                            <div class="img p10" role="img" aria-label="Luxury Villa image 3"></div>
+                        </div>
+                        <div class="frame">
+                            <div class="img p9" role="img" aria-label="Luxury Villa image 4"></div>
+                        </div>
+                    </div>
+                </section>
+            </article>
+            <nav class="mnav"><a href="#p6">&larr; Previous</a><a class="btn" href="#">Book a consultation</a><a
+                    href="#p2">Next &rarr;</a></nav>
+        </div>
+    </div>
+    <div class="modal" id="p2" role="dialog" aria-modal="true" aria-label="Modern White Kitchen">
+        <a class="shade" href="#gallery" aria-label="Close"></a>
+        <div class="mbox"><a class="mx" href="#gallery" aria-label="Close">&times;</a>
+            <article class="dh">
+                <div class="frame">
+                    <div class="img p11" role="img" aria-label="Modern White Kitchen main view"></div>
+                </div>
+                <span class="badge">Kitchen</span>
+                <h2 class="mt">Modern White Kitchen</h2>
+                <p class="sub">Cabinets &amp; countertops &middot; Modern farmhouse style</p>
+                <div class="meta">
+                    <div><small>Duration</small><b>8 weeks</b></div>
+                    <div><small>Area / size</small><b>280 sq ft</b></div>
+                    <div><small>Location</small><b>Maple Residency, Floor 3</b></div>
+                    <div><small>Completed</small><b>2026</b></div>
+                    <div><small>Client</small><b>Ms. Ayesha Khan</b></div>
+                    <div><small>Budget</small><b>$22,500</b></div>
+                </div>
+                <div class="two">
+                    <section>
+                        <h2>Overview</h2>
+                        <p>A cramped, dark kitchen turned into a bright cooking and dining space. We replaced the layout
+                            with a work triangle, added a waterfall quartz island, and finished the walls with hexagon
+                            tiles for texture.</p>
+                        <h2 style="margin-top:26px">Highlights</h2>
+                        <ul class="hl">
+                            <li>Island seating for 4</li>
+                            <li>Full-height pantry cabinet</li>
+                            <li>Under-cabinet LED lighting</li>
+                            <li>Easy-clean surfaces throughout</li>
+                        </ul>
+                    </section>
+                    <section>
+                        <h2>Products used</h2>
+                        <ul class="prods">
+                            <li><b>Shaker cabinets, matte white</b><span>Moisture-resistant MDF, soft-close
+                                    hinges</span></li>
+                            <li><b>Quartz waterfall island</b><span>Marble-look quartz, 30 mm thick</span></li>
+                            <li><b>Hexagon tile backsplash</b><span>Glazed ceramic, white with grey grout</span></li>
+                            <li><b>Copper cabinet handles</b><span>Brushed copper, 128 mm</span></li>
+                            <li><b>36 inch range with hood</b><span>Stainless steel, 6 burners</span></li>
+                            <li><b>Pendant lights (2)</b><span>Brass and opal glass</span></li>
+                        </ul>
+                    </section>
+                </div>
+                <section class="sec">
+                    <h2>Project images</h2>
+                    <div class="gal">
+                        <div class="frame">
+                            <div class="img p3" role="img" aria-label="Modern White Kitchen image 1"></div>
+                        </div>
+                        <div class="frame">
+                            <div class="img p10" role="img" aria-label="Modern White Kitchen image 2"></div>
+                        </div>
+                        <div class="frame">
+                            <div class="img p9" role="img" aria-label="Modern White Kitchen image 3"></div>
+                        </div>
+                        <div class="frame">
+                            <div class="img p5" role="img" aria-label="Modern White Kitchen image 4"></div>
+                        </div>
+                    </div>
+                </section>
+            </article>
+            <nav class="mnav"><a href="#p1">&larr; Previous</a><a class="btn" href="#">Book a consultation</a><a
+                    href="#p3">Next &rarr;</a></nav>
+        </div>
+    </div>
+    <div class="modal" id="p3" role="dialog" aria-modal="true" aria-label="Skyline Bedroom">
+        <a class="shade" href="#gallery" aria-label="Close"></a>
+        <div class="mbox"><a class="mx" href="#gallery" aria-label="Close">&times;</a>
+            <article class="dh">
+                <div class="frame">
+                    <div class="img p4" role="img" aria-label="Skyline Bedroom main view"></div>
+                </div>
+                <span class="badge">Bedroom</span>
+                <h2 class="mt">Skyline Bedroom</h2>
+                <p class="sub">Master suite design &middot; Modern luxe style</p>
+                <div class="meta">
+                    <div><small>Duration</small><b>6 weeks</b></div>
+                    <div><small>Area / size</small><b>420 sq ft</b></div>
+                    <div><small>Location</small><b>Harbour Tower, Floor 18</b></div>
+                    <div><small>Completed</small><b>2025</b></div>
+                    <div><small>Client</small><b>Mr. Daniyal Siddiqui</b></div>
+                    <div><small>Budget</small><b>$18,200</b></div>
+                </div>
+                <div class="two">
+                    <section>
+                        <h2>Overview</h2>
+                        <p>A high-rise master bedroom designed around the city view. Dark charcoal walls, soft textiles
+                            and a statement chandelier create a calm, hotel-style retreat.</p>
+                        <h2 style="margin-top:26px">Highlights</h2>
+                        <ul class="hl">
+                            <li>Walk-in wardrobe with sliding doors</li>
+                            <li>Dimmable bedside lighting</li>
+                            <li>Acoustic wall panel behind the bed</li>
+                            <li>Soft neutral rug and textiles</li>
+                        </ul>
+                    </section>
+                    <section>
+                        <h2>Products used</h2>
+                        <ul class="prods">
+                            <li><b>Channel-tufted upholstered bed</b><span>King size, velvet, solid wood base</span>
+                            </li>
+                            <li><b>Faux-fur ottomans (2)</b><span>Gold-finish steel legs</span></li>
+                            <li><b>Brass chandelier</b><span>Multi-arm, warm LED bulbs</span></li>
+                            <li><b>Blackout curtains</b><span>Floor-to-ceiling, double layer</span></li>
+                            <li><b>Bedside tables (2)</b><span>White finish with gold legs</span></li>
+                            <li><b>Abstract canvas art (2)</b><span>Textured, 90 x 120 cm</span></li>
+                        </ul>
+                    </section>
+                </div>
+                <section class="sec">
+                    <h2>Project images</h2>
+                    <div class="gal">
+                        <div class="frame">
+                            <div class="img p5" role="img" aria-label="Skyline Bedroom image 1"></div>
+                        </div>
+                        <div class="frame">
+                            <div class="img p6" role="img" aria-label="Skyline Bedroom image 2"></div>
+                        </div>
+                        <div class="frame">
+                            <div class="img p2" role="img" aria-label="Skyline Bedroom image 3"></div>
+                        </div>
+                        <div class="frame">
+                            <div class="img p10" role="img" aria-label="Skyline Bedroom image 4"></div>
+                        </div>
+                    </div>
+                </section>
+            </article>
+            <nav class="mnav"><a href="#p2">&larr; Previous</a><a class="btn" href="#">Book a consultation</a><a
+                    href="#p4">Next &rarr;</a></nav>
+        </div>
+    </div>
+    <div class="modal" id="p4" role="dialog" aria-modal="true" aria-label="Open-Plan Office">
+        <a class="shade" href="#gallery" aria-label="Close"></a>
+        <div class="mbox"><a class="mx" href="#gallery" aria-label="Close">&times;</a>
+            <article class="dh">
+                <div class="frame">
+                    <div class="img p13" role="img" aria-label="Open-Plan Office main view"></div>
+                </div>
+                <span class="badge">Office</span>
+                <h2 class="mt">Open-Plan Office</h2>
+                <p class="sub">Workspace &amp; lounge &middot; Industrial minimal style</p>
+                <div class="meta">
+                    <div><small>Duration</small><b>12 weeks</b></div>
+                    <div><small>Area / size</small><b>4,800 sq ft</b></div>
+                    <div><small>Location</small><b>Business Square, Level 6</b></div>
+                    <div><small>Completed</small><b>2025</b></div>
+                    <div><small>Client</small><b>Nova Tech Solutions</b></div>
+                    <div><small>Budget</small><b>$96,000</b></div>
+                </div>
+                <div class="two">
+                    <section>
+                        <h2>Overview</h2>
+                        <p>A modern workspace for a 40-person team with open desks, glass meeting rooms and a relaxed
+                            lounge. Acoustic ceiling panels keep the open plan quiet and productive.</p>
+                        <h2 style="margin-top:26px">Highlights</h2>
+                        <ul class="hl">
+                            <li>Two meeting rooms and four phone booths</li>
+                            <li>Pantry and breakout zone</li>
+                            <li>Cable-managed desks</li>
+                            <li>Biophilic planting near windows</li>
+                        </ul>
+                    </section>
+                    <section>
+                        <h2>Products used</h2>
+                        <ul class="prods">
+                            <li><b>Height-adjustable desks (40)</b><span>Electric sit/stand, cable tray</span></li>
+                            <li><b>Ergonomic mesh chairs (40)</b><span>Adjustable lumbar and arms</span></li>
+                            <li><b>Glass partitions</b><span>10 mm tempered, aluminium frame</span></li>
+                            <li><b>Acoustic ceiling panels</b><span>Felt, 600 x 600 mm</span></li>
+                            <li><b>Lounge seating set</b><span>Modular sofas, pouf, side tables</span></li>
+                            <li><b>Linear LED lighting</b><span>4000K, 36 W profiles</span></li>
+                        </ul>
+                    </section>
+                </div>
+                <section class="sec">
+                    <h2>Project images</h2>
+                    <div class="gal">
+                        <div class="frame">
+                            <div class="img p8" role="img" aria-label="Open-Plan Office image 1"></div>
+                        </div>
+                        <div class="frame">
+                            <div class="img p7" role="img" aria-label="Open-Plan Office image 2"></div>
+                        </div>
+                        <div class="frame">
+                            <div class="img p9" role="img" aria-label="Open-Plan Office image 3"></div>
+                        </div>
+                        <div class="frame">
+                            <div class="img p5" role="img" aria-label="Open-Plan Office image 4"></div>
+                        </div>
+                    </div>
+                </section>
+            </article>
+            <nav class="mnav"><a href="#p3">&larr; Previous</a><a class="btn" href="#">Book a consultation</a><a
+                    href="#p5">Next &rarr;</a></nav>
+        </div>
+    </div>
+    <div class="modal" id="p5" role="dialog" aria-modal="true" aria-label="Garden Terrace">
+        <a class="shade" href="#gallery" aria-label="Close"></a>
+        <div class="mbox"><a class="mx" href="#gallery" aria-label="Close">&times;</a>
+            <article class="dh">
+                <div class="frame">
+                    <div class="img p12" role="img" aria-label="Garden Terrace main view"></div>
+                </div>
+                <span class="badge">Outdoor</span>
+                <h2 class="mt">Garden Terrace</h2>
+                <p class="sub">Outdoor living space &middot; Tropical modern style</p>
+                <div class="meta">
+                    <div><small>Duration</small><b>5 weeks</b></div>
+                    <div><small>Area / size</small><b>900 sq ft</b></div>
+                    <div><small>Location</small><b>Greenfield Villas, Unit 12</b></div>
+                    <div><small>Completed</small><b>2026</b></div>
+                    <div><small>Client</small><b>The Malik Family</b></div>
+                    <div><small>Budget</small><b>$14,800</b></div>
+                </div>
+                <div class="two">
+                    <section>
+                        <h2>Overview</h2>
+                        <p>A bare terrace converted into an all-day outdoor living room. A timber pergola gives shade,
+                            while planters, soft lighting and weatherproof furniture make it usable from morning to
+                            night.</p>
+                        <h2 style="margin-top:26px">Highlights</h2>
+                        <ul class="hl">
+                            <li>Shaded seating and dining zones</li>
+                            <li>Built-in drainage under the deck</li>
+                            <li>Plant wall for privacy</li>
+                            <li>Evening lighting scheme</li>
+                        </ul>
+                    </section>
+                    <section>
+                        <h2>Products used</h2>
+                        <ul class="prods">
+                            <li><b>Teak lounge set</b><span>Sofa, 2 chairs, coffee table</span></li>
+                            <li><b>Cedar pergola</b><span>4 x 5 m, UV-treated</span></li>
+                            <li><b>Composite decking</b><span>Anti-slip, 900 sq ft</span></li>
+                            <li><b>Outdoor rug</b><span>Weatherproof polypropylene</span></li>
+                            <li><b>Large planters (6)</b><span>Powder-coated steel and terracotta</span></li>
+                            <li><b>String lights</b><span>Warm white, IP65</span></li>
+                        </ul>
+                    </section>
+                </div>
+                <section class="sec">
+                    <h2>Project images</h2>
+                    <div class="gal">
+                        <div class="frame">
+                            <div class="img p2" role="img" aria-label="Garden Terrace image 1"></div>
+                        </div>
+                        <div class="frame">
+                            <div class="img p5" role="img" aria-label="Garden Terrace image 2"></div>
+                        </div>
+                        <div class="frame">
+                            <div class="img p9" role="img" aria-label="Garden Terrace image 3"></div>
+                        </div>
+                        <div class="frame">
+                            <div class="img p10" role="img" aria-label="Garden Terrace image 4"></div>
+                        </div>
+                    </div>
+                </section>
+            </article>
+            <nav class="mnav"><a href="#p4">&larr; Previous</a><a class="btn" href="#">Book a consultation</a><a
+                    href="#p6">Next &rarr;</a></nav>
+        </div>
+    </div>
+    <div class="modal" id="p6" role="dialog" aria-modal="true" aria-label="Handcrafted Dining Set">
+        <a class="shade" href="#gallery" aria-label="Close"></a>
+        <div class="mbox"><a class="mx" href="#gallery" aria-label="Close">&times;</a>
+            <article class="dh">
+                <div class="frame">
+                    <div class="img p3" role="img" aria-label="Handcrafted Dining Set main view"></div>
+                </div>
+                <span class="badge">Furniture</span>
+                <h2 class="mt">Handcrafted Dining Set</h2>
+                <p class="sub">Custom furniture &middot; Scandinavian style</p>
+                <div class="meta">
+                    <div><small>Duration</small><b>4 weeks</b></div>
+                    <div><small>Area / size</small><b>Table 240 x 100 cm</b></div>
+                    <div><small>Location</small><b>Interio Hub Workshop</b></div>
+                    <div><small>Completed</small><b>2026</b></div>
+                    <div><small>Client</small><b>Private order</b></div>
+                    <div><small>Budget</small><b>$3,900</b></div>
+                </div>
+                <div class="two">
+                    <section>
+                        <h2>Overview</h2>
+                        <p>A made-to-order 8-seater dining set built in our own workshop. The walnut tabletop was
+                            book-matched for a continuous grain, and the steel base keeps the look light.</p>
+                        <h2 style="margin-top:26px">Highlights</h2>
+                        <ul class="hl">
+                            <li>Designed and built in 4 weeks</li>
+                            <li>Free delivery and assembly</li>
+                            <li>5-year structural warranty</li>
+                            <li>Fabric and wood samples sent before production</li>
+                        </ul>
+                    </section>
+                    <section>
+                        <h2>Products used</h2>
+                        <ul class="prods">
+                            <li><b>Solid walnut tabletop</b><span>40 mm thick, hand-oiled finish</span></li>
+                            <li><b>Black steel table legs</b><span>Powder-coated, adjustable feet</span></li>
+                            <li><b>Upholstered dining chairs (8)</b><span>Wool blend fabric, ash legs</span></li>
+                            <li><b>Natural oil finish</b><span>Food-safe, water resistant</span></li>
+                            <li><b>Felt floor pads</b><span>Protect hardwood floors</span></li>
+                            <li><b>Matching bench</b><span>180 cm, walnut and steel</span></li>
+                        </ul>
+                    </section>
+                </div>
+                <section class="sec">
+                    <h2>Project images</h2>
+                    <div class="gal">
+                        <div class="frame">
+                            <div class="img p6" role="img" aria-label="Handcrafted Dining Set image 1"></div>
+                        </div>
+                        <div class="frame">
+                            <div class="img p7" role="img" aria-label="Handcrafted Dining Set image 2"></div>
+                        </div>
+                        <div class="frame">
+                            <div class="img p8" role="img" aria-label="Handcrafted Dining Set image 3"></div>
+                        </div>
+                        <div class="frame">
+                            <div class="img p10" role="img" aria-label="Handcrafted Dining Set image 4"></div>
+                        </div>
+                    </div>
+                </section>
+            </article>
+            <nav class="mnav"><a href="#p5">&larr; Previous</a><a class="btn" href="#">Book a consultation</a><a
+                    href="#p1">Next &rarr;</a></nav>
+        </div>
+    </div>
+   
+     <!-- ===== FOOTER ===== -->
+  <hr class="edge">
+  <footer class="site-footer">
+    <div class="wrap">
+
+      <div class="cta">
+        <h2>Let’s design a room you’ll love <em>coming home to.</em></h2>
+        <a class="btn" href="#">Book a visit</a>
+      </div>
+
+      <div class="cols">
+        <div>
+          <a class="logo" href="#" style="font-size:30px">Interio Hub</a>
+          <p style="margin-top:12px">Interior design for homes, offices and shops. We plan, style and build spaces that
+            feel like you.</p>
+        </div>
+        <nav aria-label="Explore">
+          <h3>Explore</h3>
+          <ul>
+            <li><a class="wave-link" href="#">Projects</a></li>
+            <li><a class="wave-link" href="#">Services</a></li>
+            <li><a class="wave-link" href="#">Products</a></li>
+            <li><a class="wave-link" href="#">Contact</a></li>
+          </ul>
+        </nav>
+
+        <nav aria-label="Explore">
+          <h3>Help and Support</h3>
+          <ul>
+            <li><a class="wave-link" href="/Abdullah Zaman Khan/InstallmentPlan.html">Installment Plan</a></li>
+            <li><a class="wave-link" href="/Abdullah Zaman Khan/PrivacyPolicy.html">Privacy Policy</a></li>
+            <li><a class="wave-link" href="/Abdullah Zaman Khan/DeliveryPage.html">Delivery Charges</a></li>
+            <li><a class="wave-link" href="/Abdullah Zaman Khan/Terms&Conditions.html">Terms & Conditions </a></li>
+            <li><a class="wave-link" href="/Abdullah Zaman Khan/Terms&Conditions.html">Terms of Services </a></li>
+          </ul>
+        </nav>
+
+        <div>
+          <h3>Visit or call</h3>
+          <ul>
+            <li>Your studio address here</li>
+            <li><a class="wave-link" href="mailto:hello@yourdomain.com">hello@yourdomain.com</a></li>
+            <li><a class="wave-link" href="tel:+920000000000">+92 000 0000000</a></li>
+            <li>Mon to Sat, 10am to 7pm</li>
+          </ul>
+        </div>
+        <div class="news">
+          <h3>Ideas in your inbox</h3>
+          <p>One short email a month with fresh room ideas.</p>
+          <form onsubmit="event.preventDefault()">
+            <input type="email" placeholder="Your email" aria-label="Email address" required>
+            <button type="submit">Join</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="bottom">
+        <span>© 2026 Interio Hub. All rights reserved.</span>
+        <ul>
+          <li><a class="wave-link" href="#">Instagram</a></li>
+          <li><a class="wave-link" href="#">Linkedin</a></li>
+          <li><a class="wave-link" href="#">Facebook</a></li>
+        </ul>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- WhatsApp -->
+  <a href="https://wa.me" class="whatsapp-float" target="_blank" rel="noopener noreferrer"
+    aria-label="Chat with us on WhatsApp">
+    <svg viewBox="0 0 32 32" width="32" height="32" fill="currentColor">
+      <path
+        d="M16.004 2.667C8.64 2.667 2.667 8.64 2.667 16.004c0 2.353.615 4.651 1.783 6.678L2.667 29.333l6.819-1.788a13.28 13.28 0 0 0 6.518 1.708h.006c7.363 0 13.337-5.973 13.337-13.337 0-3.563-1.388-6.913-3.908-9.433a13.253 13.253 0 0 0-9.435-3.816zm0 24.334h-.005a11.06 11.06 0 0 1-5.637-1.544l-.404-.24-4.189 1.099 1.118-4.084-.263-.419a11.045 11.045 0 0 1-1.693-5.897c0-6.113 4.974-11.087 11.091-11.087 2.962 0 5.746 1.154 7.839 3.249a11.015 11.015 0 0 1 3.245 7.842c0 6.114-4.974 11.081-11.082 11.081zm6.082-8.303c-.333-.167-1.972-.973-2.278-1.084-.305-.111-.528-.167-.75.167-.222.333-.861 1.084-1.055 1.306-.195.222-.389.25-.722.083-.333-.167-1.407-.519-2.681-1.655-.991-.884-1.66-1.976-1.855-2.309-.194-.333-.021-.513.146-.679.15-.149.333-.389.5-.583.167-.195.222-.333.333-.556.111-.222.056-.417-.028-.583-.083-.167-.75-1.806-1.028-2.473-.271-.65-.546-.562-.75-.572l-.639-.011c-.222 0-.583.083-.889.417-.305.333-1.167 1.139-1.167 2.778s1.195 3.223 1.361 3.445c.167.222 2.351 3.59 5.696 5.034.796.344 1.417.549 1.901.703.799.254 1.526.218 2.101.132.641-.096 1.972-.806 2.25-1.584.278-.778.278-1.445.195-1.584-.083-.139-.306-.222-.639-.389z" />
+    </svg>
+  </a>
+<script src="site.js"></script>
 </body>
 </html>

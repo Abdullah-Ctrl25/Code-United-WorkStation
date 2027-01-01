@@ -1,0 +1,130 @@
+/* =====================================================
+   INTERIO HUB - services.css
+   Services page only: structure and spacing. NO COLORS.
+   Link order:  layout.css  ->  services.css  ->  theme.css
+   (header, footer, whatsapp, cart are already in layout.css)
+   ===================================================== */
+
+/* ===== SERVICES PAGE BASE ===== */
+h1,
+h2,
+h3 {
+  font-family: Georgia, serif;
+  font-weight: 400;
+  line-height: 1.15;
+  margin: 0 0 .4em;
+}
+
+h3 {
+  font-size: 1.25rem;
+}
+
+p {
+  margin: 0 0 1em;
+}
+
+main {
+  padding-bottom: 4rem;
+}
+
+/* main container (layout.css .wrap has a border for the projects page, so reset it here) */
+main .wrap {
+  width: min(1120px, 92%);
+  max-width: none;
+  margin: auto;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+}
+
+.muted {
+  text-align: center;
+}
+
+:focus-visible {
+  outline: 3px solid;
+  outline-offset: 3px;
+}
+
+/* ===== PAGE HEAD ===== */
+.page-head {
+  margin: 15px 0;
+  width: 100%;
+  border-radius: 20px;
+}
+
+.page-head h1 {
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  text-align: center;
+}
+
+/* ===== TABS (list on the left, panel on the right) ===== */
+.tabs {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 2rem;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  border-left: 2px solid;
+}
+
+.list button {
+  background: none;
+  text-align: left;
+  padding: .7rem 1rem;
+  font: inherit;
+  cursor: pointer;
+  margin-left: -2px;
+  border: 5px solid transparent;
+}
+
+.panel {
+  border: 1px solid;
+  border-radius: 6px;
+  padding: 1.5rem;
+}
+
+.panel h2 {
+  text-align: left;
+}
+
+.ph {
+  display: grid;
+  place-items: center;
+  font-size: .85rem;
+}
+
+.panel .ph {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16/8;
+  object-fit: cover;
+  border-radius: 4px;
+  margin-bottom: 1.2rem;
+  border: 5px solid;
+}
+
+/* Enquire button */
+.btn {
+  font: inherit;
+  font-weight: 500;
+  border: 0;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 800px) {
+  .tabs {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+  }
+}

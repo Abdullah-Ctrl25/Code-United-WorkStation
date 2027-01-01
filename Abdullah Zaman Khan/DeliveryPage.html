@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interio Hub | Delivery</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=DM+Sans:wght@400;500;700&display=swap">
+    <style>
+        :root {
+            --dark: #38230b;
+            --tan: #c8a27a;
+            --wood: #deb887;
+            --cream: #e8dccb;
+            --paper: #fbf7f0;
+            --line: #dccaae;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font: 400 16px/1.7 'DM Sans', system-ui, sans-serif;
+            background: var(--cream);
+            color: var(--dark);
+        }
+
+        #navigation-bar {
+            display: block;
+            width: 100%;
+            height: 77px;
+            border: 0;
+        }
+
+        h1,
+        h2 {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            line-height: 1.15;
+        }
+
+        #page-wrapper {
+            display: flex;
+            align-items: flex-start;
+            gap: 32px;
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 28px;
+        }
+
+        /* Sidebar */
+        aside {
+            position: sticky;
+            top: 20px;
+            flex: 0 0 250px;
+            background: var(--paper);
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            padding: 20px 16px;
+        }
+
+        aside h3 {
+            margin: 0 10px 10px;
+            font-size: 15px;
+        }
+
+        aside ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        aside a {
+            display: block;
+            padding: 8px 12px;
+            border-radius: 10px;
+            color: inherit;
+            text-decoration: none;
+            transition: .2s;
+        }
+
+        aside a:hover {
+            background: var(--dark);
+            color: #fff;
+            padding-left: 18px;
+        }
+
+        main {
+            flex: 1;
+            min-width: 0;
+        }
+
+        /* Hero */
+        header {
+            text-align: center;
+            padding: 72px 24px;
+            border-radius: 24px;
+            background: linear-gradient(135deg, var(--tan), var(--wood));
+        }
+
+        header h1 {
+            font-size: clamp(34px, 4.5vw, 58px);
+            margin: 0 auto 12px;
+            max-width: 720px;
+        }
+
+        header h3 {
+            font-weight: 500;
+            margin: 0 0 28px;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            margin: 5px;
+            padding: 14px 30px;
+            border: 2px solid var(--dark);
+            border-radius: 40px;
+            background: var(--dark);
+            color: #fff;
+            font-weight: 700;
+            text-decoration: none;
+            transition: .2s;
+        }
+
+        .btn.light {
+            background: transparent;
+            color: var(--dark);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 18px rgba(56, 35, 11, .25);
+        }
+
+        /* Sections */
+        section {
+            background: var(--paper);
+            border: 1px solid var(--line);
+            border-radius: 20px;
+            padding: 36px;
+            margin-top: 24px;
+            scroll-margin-top: 20px;
+        }
+
+        section h1 {
+            font-size: 36px;
+            margin: 0 0 20px;
+        }
+
+        .steps {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            counter-reset: step;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 16px;
+        }
+
+        .steps li {
+            counter-increment: step;
+            background: var(--cream);
+            border-radius: 16px;
+            padding: 20px;
+        }
+
+        .steps li::before {
+            content: counter(step);
+            display: grid;
+            place-items: center;
+            width: 40px;
+            height: 40px;
+            margin-bottom: 12px;
+            border-radius: 50%;
+            background: var(--dark);
+            color: #fff;
+            font-weight: 700;
+        }
+
+        .table-box {
+            overflow-x: auto;
+            border: 1px solid var(--line);
+            border-radius: 14px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: center;
+        }
+
+        th {
+            background: var(--dark);
+            color: #fff;
+        }
+
+        th,
+        td {
+            padding: 16px;
+        }
+
+        tbody tr {
+            border-top: 1px solid var(--line);
+            transition: .2s;
+        }
+
+        tbody tr:hover {
+            background: var(--cream);
+        }
+
+        .note {
+            margin: 14px 0 0;
+            font-weight: 500;
+        }
+
+        .banks {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .banks span {
+            flex: 1 1 130px;
+            text-align: center;
+            padding: 20px;
+            border: 2px dashed var(--tan);
+            border-radius: 14px;
+            font-weight: 700;
+        }
+
+        .checks {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 12px;
+        }
+
+        .checks li {
+            background: var(--cream);
+            border-radius: 12px;
+            padding: 14px 18px;
+        }
+
+        .checks i {
+            margin-right: 10px;
+            color: #7a5328;
+        }
+
+        details {
+            border-bottom: 1px solid var(--line);
+            padding: 14px 0;
+        }
+
+        summary {
+            cursor: pointer;
+            font-weight: 700;
+        }
+
+        details p {
+            margin: 8px 0 0;
+        }
+
+        #apply {
+            text-align: center;
+            background: var(--wood);
+        }
+
+        #apply h2 {
+            font-size: 30px;
+            margin: 0;
+        }
+
+        footer {
+            text-align: center;
+            padding: 26px 16px;
+            background: var(--dark);
+            color: #fff;
+        }
+
+        a:focus-visible,
+        summary:focus-visible {
+            outline: 3px solid #7a5328;
+            outline-offset: 2px;
+        }
+
+        @media (max-width:800px) {
+            #page-wrapper {
+                flex-direction: column;
+                align-items: stretch;
+                padding: 16px;
+            }
+
+            aside {
+                position: static;
+                flex: none;
+            }
+
+            aside ul {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 4px;
+            }
+
+            section {
+                padding: 24px;
+            }
+        }
+
+        main {
+            counter-reset: part;
+        }
+
+        section h1::before {
+            counter-increment: part;
+            content: counter(part) ". ";
+            color: #7a5328;
+        }
+
+        section h1.plain::before {
+            content: none;
+            counter-increment: none;
+        }
+
+        .hero p {
+            font-size: 19px;
+            margin: 0;
+        }
+
+        .table-box+p {
+            font-weight: 500;
+        }
+
+        .steps h3 {
+            margin: 0 0 6px;
+            font-size: 17px;
+        }
+    </style>
+</head>
+
+<body>
+    <iframe src="nav.html" title="Navigation" scrolling="no" id="navigation-bar"></iframe>
+
+    <div id="page-wrapper">
+        <aside>
+            <h3>Quick Links/Navigation</h3>
+            <ul>
+                <li><a href="#delivery-areas">Delivery Areas</a></li>
+                <li><a href="#delivery-charges">Delivery Charges</a></li>
+                <li><a href="#time">Estimated Delivery Time</a></li>
+                <li><a href="#how">How Delivery Works</a></li>
+                <li><a href="#what-includes">What's Included</a></li>
+                <li><a href="#order-arrives">When Your Order Arrives</a></li>
+                <li><a href="#missed">Missed or Rescheduled Deliveries</a></li>
+                <li><a href="#FAQs">FAQ's</a></li>
+                <li><a href="#navigation-bar">Top</a></li>
+            </ul>
+        </aside>
+
+        <main>
+            <header class="hero">
+                <h1>Delivery Charges &amp; Shipping Information</h1>
+                <p>Fast, safe delivery of your furniture and décor, right to your doorstep.</p>
+            </header>
+
+            <section id="delivery-areas">
+                <h1>Delivery Areas</h1>
+                <ul class="checks">
+                    <li><i class="fa-solid fa-location-dot"></i>All over Karachi</li>
+                </ul>
+                <h4>You can also request a custom delivery. For that, contact us.</h4>
+            </section>
+
+            <section id="delivery-charges">
+                <h1>Delivery Charges</h1>
+                <div class="table-box">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Order Value</th>
+                                <th>Karachi</th>
+                                <th>Other Locations</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Below Rs.10,000</td>
+                                <td>Rs.2000</td>
+                                <td>Depends upon the location</td>
+                            </tr>
+                            <tr>
+                                <td>Rs.10,000-50,000</td>
+                                <td>Rs.1000</td>
+                                <td>Depends upon the location</td>
+                            </tr>
+                            <tr>
+                                <td>Above Rs.50,000</td>
+                                <td>Free</td>
+                                <td>Depends upon the location</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p>Large and heavy items (sofa sets, beds, wardrobes, dining tables) may carry extra handling charges of
+                    Rs. [XXX]. Free delivery within the city on all installment orders, as stated on our installment
+                    page. Make sure this matches your final policy.</p>
+            </section>
+
+            <section id="time">
+                <h1>Estimated Delivery Time</h1>
+                <div class="table-box">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Product Type</th>
+                                <th>Karachi</th>
+                                <th>Other Cities</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Ready-stock items</td>
+                                <td>1-2 Working Days</td>
+                                <td>7-14 Working Days</td>
+                            </tr>
+                            <tr>
+                                <td>Made-to-order Products</td>
+                                <td>5-10 Working Days</td>
+                                <td>17-24 Working Days</td>
+                            </tr>
+                            <tr>
+                                <td>Custom Design Packages</td>
+                                <td>As agreed with your designer</td>
+                                <td>As agreed</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p>Delivery times start from order confirmation, or from approval for installment orders. Working days
+                    exclude Sundays and public holidays.</p>
+            </section>
+
+            <section id="how">
+                <h1>How Delivery Works</h1>
+                <ol class="steps">
+                    <li>
+                        <h3>Order confirmed.</h3>You receive a confirmation by SMS, email or WhatsApp.
+                    </li>
+                    <li>
+                        <h3>Preparation.</h3>Your items are inspected, packed and prepared for dispatch.
+                    </li>
+                    <li>
+                        <h3>Dispatch notice.</h3>We contact you with the delivery date and time slot.
+                    </li>
+                    <li>
+                        <h3>Delivery and setup.</h3>Our team delivers and, where applicable, assembles your furniture in
+                        place.
+                    </li>
+                    <li>
+                        <h3>Check and sign.</h3>Inspect your items and sign the delivery receipt.
+                    </li>
+                </ol>
+            </section>
+
+            <section id="what-includes">
+                <h1>What's Included</h1>
+                <ul class="checks">
+                    <li><i class="fa-solid fa-check"></i>Careful packaging to prevent damage</li>
+                    <li><i class="fa-solid fa-check"></i>Delivery to your doorstep</li>
+                    <li><i class="fa-solid fa-check"></i>Free assembly on [selected furniture]</li>
+                    <li><i class="fa-solid fa-check"></i>Delivery tracking updates via [WhatsApp / SMS]</li>
+                </ul>
+                <h2>Not Included</h2>
+                <ul class="checks">
+                    <li><i class="fa-solid fa-xmark"></i>Moving items up stairs beyond [2nd floor] if there's no lift.
+                        An extra charge of Rs. [XXX] per floor may apply.</li>
+                    <li><i class="fa-solid fa-xmark"></i>Removal of old furniture</li>
+                    <li><i class="fa-solid fa-xmark"></i>Wall mounting or electrical work, unless it's part of a design
+                        package</li>
+                </ul>
+            </section>
+
+            <section id="order-arrives">
+                <h1>When Your Order Arrives</h1>
+                <p>Please check your items in front of the delivery team:</p>
+                <ul class="checks">
+                    <li><i class="fa-solid fa-magnifying-glass"></i>Look for visible damage, scratches or missing parts
+                    </li>
+                    <li><i class="fa-solid fa-magnifying-glass"></i>Confirm the products match your order</li>
+                    <li><i class="fa-solid fa-magnifying-glass"></i>Report any issue within [24–48 hours], with photos,
+                        via WhatsApp or phone</li>
+                </ul>
+                <p>See our [Return &amp; Refund Policy] for what happens next.</p>
+            </section>
+
+            <section id="missed">
+                <h1>Missed or Rescheduled Deliveries</h1>
+                <ul class="checks">
+                    <li><i class="fa-solid fa-calendar-days"></i>If you're unavailable, we'll try again once.
+                        Rescheduling is free with [24 hours'] notice.</li>
+                    <li><i class="fa-solid fa-calendar-days"></i>After [2] failed attempts, a re-delivery fee of Rs.
+                        [XXX] may apply.</li>
+                    <li><i class="fa-solid fa-calendar-days"></i>To reschedule, call or WhatsApp [03XX-XXXXXXX].</li>
+                </ul>
+            </section>
+
+            <section id="FAQs">
+                <h1>FAQ's</h1>
+                <details open>
+                    <summary>Can I change my delivery address after ordering?</summary>
+                    <p>Yes, before dispatch. Contact us as soon as possible.</p>
+                </details>
+                <details>
+                    <summary>Can I choose a delivery time?</summary>
+                    <p>Yes. We offer [morning / afternoon / evening] slots, subject to availability.</p>
+                </details>
+                <details>
+                    <summary>Do you offer cash on delivery (COD)?</summary>
+                    <p>[Yes, in Karachi / No.] [Add COD fee if any.]</p>
+                </details>
+                <details>
+                    <summary>What if my item arrives damaged?</summary>
+                    <p>Don't worry. Report it within [24–48 hours] with photos and we will repair or replace it.</p>
+                </details>
+                <details>
+                    <summary>Can I track my order?</summary>
+                    <p>Yes. We will send you updates via [WhatsApp / SMS].</p>
+                </details>
+                <details>
+                    <summary>Do you deliver during Eid or public holidays?</summary>
+                    <p>Delivery may be delayed during public holidays and peak seasons. We'll keep you informed.</p>
+                </details>
+            </section>
+        </main>
+    </div>
+
+    <footer></footer>
+</body>
+
+</html>

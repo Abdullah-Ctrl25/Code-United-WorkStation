@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interio Hub | Installments</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=DM+Sans:wght@400;500;700&display=swap">
+    <style>
+        :root {
+            --dark: #38230b;
+            --tan: #c8a27a;
+            --wood: #deb887;
+            --cream: #e8dccb;
+            --paper: #fbf7f0;
+            --line: #dccaae;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font: 400 16px/1.7 'DM Sans', system-ui, sans-serif;
+            background: var(--cream);
+            color: var(--dark);
+        }
+
+        #navigation-bar {
+            display: block;
+            width: 100%;
+            height: 77px;
+            border: 0;
+        }
+
+        h1,
+        h2 {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            line-height: 1.15;
+        }
+
+        #page-wrapper {
+            display: flex;
+            align-items: flex-start;
+            gap: 32px;
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 28px;
+        }
+
+        /* Sidebar */
+        aside {
+            position: sticky;
+            top: 20px;
+            flex: 0 0 250px;
+            background: var(--paper);
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            padding: 20px 16px;
+        }
+
+        aside h3 {
+            margin: 0 10px 10px;
+            font-size: 15px;
+        }
+
+        aside ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        aside a {
+            display: block;
+            padding: 8px 12px;
+            border-radius: 10px;
+            color: inherit;
+            text-decoration: none;
+            transition: .2s;
+        }
+
+        aside a:hover {
+            background: var(--dark);
+            color: #fff;
+            padding-left: 18px;
+        }
+
+        main {
+            flex: 1;
+            min-width: 0;
+        }
+
+        /* Hero */
+        header {
+            text-align: center;
+            padding: 72px 24px;
+            border-radius: 24px;
+            background: linear-gradient(135deg, var(--tan), var(--wood));
+        }
+
+        header h1 {
+            font-size: clamp(34px, 4.5vw, 58px);
+            margin: 0 auto 12px;
+            max-width: 720px;
+        }
+
+        header h3 {
+            font-weight: 500;
+            margin: 0 0 28px;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            margin: 5px;
+            padding: 14px 30px;
+            border: 2px solid var(--dark);
+            border-radius: 40px;
+            background: var(--dark);
+            color: #fff;
+            font-weight: 700;
+            text-decoration: none;
+            transition: .2s;
+        }
+
+        .btn.light {
+            background: transparent;
+            color: var(--dark);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 18px rgba(56, 35, 11, .25);
+        }
+
+        /* Sections */
+        section {
+            background: var(--paper);
+            border: 1px solid var(--line);
+            border-radius: 20px;
+            padding: 36px;
+            margin-top: 24px;
+            scroll-margin-top: 20px;
+        }
+
+        section h1 {
+            font-size: 36px;
+            margin: 0 0 20px;
+        }
+
+        .steps {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            counter-reset: step;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 16px;
+        }
+
+        .steps li {
+            counter-increment: step;
+            background: var(--cream);
+            border-radius: 16px;
+            padding: 20px;
+        }
+
+        .steps li::before {
+            content: counter(step);
+            display: grid;
+            place-items: center;
+            width: 40px;
+            height: 40px;
+            margin-bottom: 12px;
+            border-radius: 50%;
+            background: var(--dark);
+            color: #fff;
+            font-weight: 700;
+        }
+
+        .table-box {
+            overflow-x: auto;
+            border: 1px solid var(--line);
+            border-radius: 14px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: center;
+        }
+
+        th {
+            background: var(--dark);
+            color: #fff;
+        }
+
+        th,
+        td {
+            padding: 16px;
+        }
+
+        tbody tr {
+            border-top: 1px solid var(--line);
+            transition: .2s;
+        }
+
+        tbody tr:hover {
+            background: var(--cream);
+        }
+
+        .note {
+            margin: 14px 0 0;
+            font-weight: 500;
+        }
+
+        .banks {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .banks span {
+            flex: 1 1 130px;
+            text-align: center;
+            padding: 20px;
+            border: 2px dashed var(--tan);
+            border-radius: 14px;
+            font-weight: 700;
+        }
+
+        .checks {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 12px;
+        }
+
+        .checks li {
+            background: var(--cream);
+            border-radius: 12px;
+            padding: 14px 18px;
+        }
+
+        .checks i {
+            margin-right: 10px;
+            color: #7a5328;
+        }
+
+        details {
+            border-bottom: 1px solid var(--line);
+            padding: 14px 0;
+        }
+
+        summary {
+            cursor: pointer;
+            font-weight: 700;
+        }
+
+        details p {
+            margin: 8px 0 0;
+        }
+
+        #apply {
+            text-align: center;
+            background: var(--wood);
+        }
+
+        #apply h2 {
+            font-size: 30px;
+            margin: 0;
+        }
+
+        footer {
+            text-align: center;
+            padding: 26px 16px;
+            background: var(--dark);
+            color: #fff;
+        }
+
+        a:focus-visible,
+        summary:focus-visible {
+            outline: 3px solid #7a5328;
+            outline-offset: 2px;
+        }
+
+        @media (max-width:800px) {
+            #page-wrapper {
+                flex-direction: column;
+                align-items: stretch;
+                padding: 16px;
+            }
+
+            aside {
+                position: static;
+                flex: none;
+            }
+
+            aside ul {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 4px;
+            }
+
+            section {
+                padding: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <iframe src="nav.html" title="Navigation" scrolling="no" id="navigation-bar"></iframe>
+
+    <div id="page-wrapper">
+        <aside>
+            <h3>Quick Links/Navigation</h3>
+            <ul>
+                <li><a href="#how-it-works">How it Works</a></li>
+                <li><a href="#plans">Installment Plans</a></li>
+                <li><a href="#credit-card">Credit Card Installments</a></li>
+                <li><a href="#eligibility">Who's Eligible</a></li>
+                <li><a href="#documents">Documents Required</a></li>
+                <li><a href="#why-choose">Why Choose Us</a></li>
+                <li><a href="#faqs">FAQs</a></li>
+                <li><a href="#apply">Apply Now</a></li>
+                <li><a href="#navigation-bar">Back to Top</a></li>
+            </ul>
+        </aside>
+
+        <main>
+            <header>
+                <h1>Design Your Dream Space Now. Pay Over Time</h1>
+                <h3>Furniture and design packages in easy installments</h3>
+                <a class="btn" id="shop-now" href="">Shop Now</a>
+                <a class="btn light" id="check-plan" href="#plans">Check Your Plan</a>
+            </header>
+
+            <section id="how-it-works">
+                <h1>How it Works (4 Steps)</h1>
+                <ol class="steps">
+                    <li>Choose your products. Browse Interio Hub and add your favorite furniture or design package to
+                        the cart.</li>
+                    <li>Select Installment at checkout. Pick your preferred plan and duration.</li>
+                    <li>Submit your details. Fill in a short form with your CNIC and contact information.</li>
+                    <li>Get approval and delivery. Once your application is verified, we deliver and set up your order.
+                    </li>
+                </ol>
+            </section>
+
+            <section id="plans">
+                <h1>Our Installment Plans</h1>
+                <div class="table-box">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Plans</th>
+                                <th>Duration</th>
+                                <th>Markup</th>
+                                <th>Down Payment</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Starter</td>
+                                <td>3 Months</td>
+                                <td>0 %</td>
+                                <td>[ 20 % ]</td>
+                            </tr>
+                            <tr>
+                                <td>Standard</td>
+                                <td>6 Months</td>
+                                <td>0 %</td>
+                                <td>[ 20 % ]</td>
+                            </tr>
+                            <tr>
+                                <td>Flexible</td>
+                                <td>12 Months</td>
+                                <td>0 %</td>
+                                <td>[ 20 % ]</td>
+                            </tr>
+                            <tr>
+                                <td>Extended</td>
+                                <td>18-24 Months</td>
+                                <td>0 %</td>
+                                <td>[ 20 % ]</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="note">Minimum order value for installment: Rs [XX,000]</p>
+            </section>
+
+            <section id="credit-card">
+                <h1>Credit Card Installment Section [Optional]</h1>
+                <p>Pay in easy monthly installments using your credit card from partner banks:</p>
+                <div class="banks">
+                    <span>[BANK1]</span><span>[BANK2]</span><span>[BANK3]</span><span>[BANK4]</span>
+                </div>
+                <p>Available for 3, 6, 9, 12 Months<br>Terms are set by your Bank</p>
+            </section>
+
+            <!-- IDHR CALLCULATOR LAGOUNGA BAAD MAY (LIVE CALCULATOR) -->
+
+            <section id="eligibility">
+                <h1>Who's Eligible?</h1>
+                <ul class="checks">
+                    <li><i class="fa-solid fa-check"></i>Pakistani citizen</li>
+                    <li><i class="fa-solid fa-check"></i>Must have a valid CNIC</li>
+                    <li><i class="fa-solid fa-check"></i>Adult</li>
+                    <li><i class="fa-solid fa-check"></i>Must have a regular source of income (Business owner or self
+                        employed)</li>
+                </ul>
+            </section>
+
+            <section id="documents">
+                <h1>Documents Required</h1>
+                <ul class="checks">
+                    <li><i class="fa-solid fa-id-card"></i>Copy of CNIC [Front and Back]</li>
+                    <li><i class="fa-solid fa-file-invoice"></i>Last salary Slip or 3-months back statement</li>
+                    <li><i class="fa-solid fa-bolt"></i>Recent Utility bill [Proof of Address]</li>
+                    <li><i class="fa-solid fa-briefcase"></i>Employment letter or Business Proof</li>
+                </ul>
+            </section>
+
+            <section id="why-choose">
+                <h1>Why Choose Installment with Interio Hub</h1>
+                <ul class="checks">
+                    <li><i class="fa-solid fa-clock"></i>Quick approval: Response within 24 Hours</li>
+                    <li><i class="fa-solid fa-eye"></i>No hidden charges: You'll see the full amount upfront</li>
+                    <li><i class="fa-solid fa-pen-ruler"></i>Free design with every installment order</li>
+                    <li><i class="fa-solid fa-truck"></i>Free delivery Within city</li>
+                    <li><i class="fa-solid fa-calendar-days"></i>Flexible duration that fits your budget</li>
+                </ul>
+            </section>
+
+            <section id="faqs">
+                <h1>FAQs</h1>
+                <details open>
+                    <summary>Can I pay the full remaining amount early?</summary>
+                    <p>Yes. You can settle your balance anytime. [Early settlement charges, if any.]</p>
+                </details>
+                <details>
+                    <summary>What happens if I miss an installment?</summary>
+                    <p>A late fee of Rs. [XXX] may apply. Contact us if you expect a delay and we'll help.</p>
+                </details>
+                <details>
+                    <summary>Can I use installments on custom interior design packages?</summary>
+                    <p>Yes, on [selected packages]. Contact our team for details.</p>
+                </details>
+                <details>
+                    <summary>How do I pay each month?</summary>
+                    <p>Via [bank transfer / JazzCash / Easypaisa / cash collection].</p>
+                </details>
+                <details>
+                    <summary>Is a guarantor required?</summary>
+                    <p>[Yes/No. For orders above Rs. XX,000.]</p>
+                </details>
+                <details>
+                    <summary>Can I cancel after approval?</summary>
+                    <p>[Your cancellation policy.]</p>
+                </details>
+            </section>
+
+            <section id="apply">
+                <h1>Final Call to Action</h1>
+                <h2>Ready to transform your space?</h2>
+                <p>Start your order or talk to us directly:</p>
+                <a class="btn" id="apply-now" href="">Apply Now</a>
+                <a class="btn light" id="Whatsapp" href=""><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+                <h4>Call: 03XXXX-XXXXX</h4>
+            </section>
+        </main>
+    </div>
+
+    <footer>
+        Installment approval is subject to verification. Terms and conditions apply.
+    </footer>
+</body>
+
+</html>

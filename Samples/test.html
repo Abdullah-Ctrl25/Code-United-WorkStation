@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Website Layout</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            padding: 10px;
+            background-color: #ffffff;
+        }
+        .page-wrapper {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        header {
+            background-color: #4a7ebb;
+            color: #ffffff;
+            text-align: center;
+            padding: 45px 20px;
+            font-size: 28px;
+            font-weight: bold;
+            border: 1px solid #2f5597;
+        }
+        .middle-section {
+            display: flex;
+            gap: 4px;
+            margin: 4px 0;
+            min-height: 260px;
+        }
+        .left-side,
+        .right-side {
+            width: 20%;
+            background-color: #7b5ea7;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-size: 20px;
+            font-weight: bold;
+            border: 1px solid #533b75;
+            padding: 15px;
+        }
+        .content-area {
+            width: 60%;
+            background-color: #e8f8c8;
+            color: #000000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-size: 22px;
+            font-weight: bold;
+            border: 1px solid #9bbb59;
+            padding: 15px;
+        }
+        footer {
+            background-color: #7f7f7f;
+            color: #ffffff;
+            text-align: center;
+            padding: 18px 20px;
+            font-size: 22px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="page-wrapper">
+        <header>Header</header>
+
+        <div class="middle-section">
+            <aside class="left-side">Left Side</aside>
+            <main class="content-area">Content Area</main>
+            <aside class="right-side">Right Side</aside>
+        </div>
+
+        <footer>Footer</footer>
+    </div>
+</body>
+
+</html>
